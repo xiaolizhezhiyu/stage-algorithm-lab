@@ -1,0 +1,44 @@
+# Local environments and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.key
+*.pem
+
+# Reproducible build products and generated example records
+build/
+dist/
+examples/
+*.egg-info/
+*.spec
+*.exe
+*.dll
+*.pyd
+*.zip
+*.log
+*.part
+
+# Local experiments stay off GitHub
+*.simlab
+*.npy
+*.npz
+*.vtk
+*.stl
+*.pt
+*.csv
+*.html
+*.ini
+实验记录/
+results/
+outputs/
+.cache/

@@ -1,0 +1,48 @@
+STAGE LAB    /    三维滑台算法实验室    1.0
+
+启动
+
+完整解压 ZIP 到可写目录，双击 StageLab.exe。请把 _internal 和 examples 保留在同一文件夹。
+程序在本机计算，无需 Python、相机、串口或运动控制器。界面语言为简体中文。
+examples 目录提供三份 .simlab 回放和同名 HTML 报告。双击 HTML 可直接离线阅读曲线与结果。
+
+第一组实验    指令延迟
+
+1. 选择右上角“示例”中的“控制延迟 · 三轴跟踪”，按空格播放。
+2. 点击顶部算法卡，在比例 P、PID、PID 加前馈之间切换。观察右侧轨迹投影和下方误差曲线。
+3. 打开“扫描结果”，选 60 ms 和 320 ms 两档进行比较。底部可切换随机种子。
+4. 点击“带入并回放”，再点“定位峰值”。三维场景、二维投影和时间轴会跳到同一时刻。
+
+第二组实验    遮挡恢复
+
+选择“右目遮挡 · 双目跟踪”。观察约 5.3 秒处的画面缺失，比较输出覆盖率和共同帧位置误差。
+虚线圆圈表示预测。卡尔曼模型最多补偿 0.6 秒，超时保留缺测。不要把缺测当成零误差。
+
+第三组实验    手眼标定
+
+选择“棋盘图像 · 手眼标定”。程序从本地渲染的棋盘图提取 35 个内角点，20 组姿态用于求解，
+另有 5 组用于验证。关闭“标记”可看原图。“结果详情”提供误差与变换矩阵。
+切换到“三轴可辨性”并运行，可检查 XYZ 纯平移下无法单独确定的绝对安装偏移。
+
+操作
+
+Ctrl+1 / 2 / 3    切换实验           Ctrl+R    运行对比
+空格               播放或暂停         ← / →     逐帧
+Home / End        跳至起点或终点     F11       切换全屏
+Ctrl+S            保存实验           Ctrl+O    打开 .simlab
+鼠标左键拖动三维视图可旋转，滚轮可缩放。按 F1 查看当前实验的学习指南。
+
+保存时会新建文件夹，其中有 .simlab、逐帧 CSV、界面 PNG、JSON 和可离线阅读的 HTML 报告。
+用鼠标拖入一份 .simlab 即可恢复参数、视角和回放位置。自行修改参数后，需重新运行才能保存。
+
+模型约定
+
+载物台固定，三轴带动上方组件。位置百分比以从中心到一侧端点的行程为基准。u 是场景绘图单位。
+已知基准和虚拟旋转只用于教学对照。所有结果来自合成数据，不能推断实机精度。
+
+English quick start
+
+Extract the complete archive and run StageLab.exe. Keep _internal and examples next to the executable.
+Open 示例 (Examples) and select a scenario. Press Space to play, use the arrow keys to step through frames,
+or select a point on the plot. Ctrl+R runs a comparison, Ctrl+S exports the results, Ctrl+O opens a replay.
+The interface is in Simplified Chinese. See README.en.md in the repository for the English guide.
